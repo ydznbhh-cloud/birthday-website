@@ -14,8 +14,6 @@ window.BIRTHDAY_CONFIG = {
   password: '0103', // 必须是字符串形式的四位数字，保留开头的 0。
   passwordHint: '这是一个对我们而言很特别的日子。',
   passwordErrors: ['差一点点，再想想那个特别的日子。', '档案管理员偷偷提示：试试四位生日数字。', '别急，惊喜会一直等你。再试一次吧。'],
-  // 初始演示提示：私人内容替换完成后设为 false。
-  demoMode: true,
   // false：刷新重新开始；true：只在当前浏览器本地保存闯关和开礼物状态。
   persistProgress: false,
   storageKey: 'birthday-archive-v1',
@@ -58,15 +56,15 @@ window.BIRTHDAY_CONFIG = {
   holdDuration: 2000, // 长按毫秒数，默认两秒。
   // 可增删礼物，最后一封信由程序自动添加。
   gifts: [
-    { id: 'gift-a', label: '神秘礼物 A', name: '把日常拍成喜欢的样子', image: 'assets/images/gifts/camera.svg', imageAlt: '复古相机示例插画', description: '一台记录日常的小相机。装下晴天、晚饭，以及所有想留住的普通瞬间。', reason: '愿你眼里每一个值得收藏的画面，都有地方好好保存。', voucherNumber: 'BD-GIFT-001', stamp: '专属偏爱', redeemText: '请凭此券向你的男朋友兑换礼品', note: '示例礼物 · 请替换为你实际准备的礼物' },
-    { id: 'gift-b', label: '神秘礼物 B', name: '送你一小束永远的春天', image: 'assets/images/gifts/flowers.svg', imageAlt: '一束鲜花的示例插画', description: '一束为今天挑选的花。愿看到它的时候，你总能记起自己被认真惦记着。', reason: '因为可爱的你，值得生活里那些好看、柔软又没有理由的小美好。', voucherNumber: 'BD-GIFT-002', stamp: '生日限定', redeemText: '请凭此券向你的男朋友兑换礼品', note: '示例礼物 · 请替换为你实际准备的礼物' }
+    { id: 'gift-a', label: '神秘礼物 A', name: '把日常拍成喜欢的样子', image: 'assets/images/gifts/camera.svg', imageAlt: '复古相机插画', description: '一台记录日常的小相机。装下晴天、晚饭，以及所有想留住的普通瞬间。', reason: '愿你眼里每一个值得收藏的画面，都有地方好好保存。', voucherNumber: 'BD-GIFT-001', stamp: '专属偏爱', redeemText: '请凭此券向你的男朋友兑换礼品' },
+    { id: 'gift-b', label: '神秘礼物 B', name: '送你一小束永远的春天', image: 'assets/images/gifts/flowers.svg', imageAlt: '一束鲜花的插画', description: '一束为今天挑选的花。愿看到它的时候，你总能记起自己被认真惦记着。', reason: '因为可爱的你，值得生活里那些好看、柔软又没有理由的小美好。', voucherNumber: 'BD-GIFT-002', stamp: '生日限定', redeemText: '请凭此券向你的男朋友兑换礼品' }
   ],
   voucherTitle: '专属生日礼物兑换券',
   letter: {
     title: '写给我最喜欢的小宝宝',
     date: '2026.12.24',
     salutation: '亲爱的小宝宝：',
-    // 每个字符串是一段正文。以下仅为通用生日祝福示例，没有编造共同经历。
+    // 每个字符串是一段正文。以下为已填写的生日信。
     paragraphs: [
       '生日快乐！我的小宝宝！想把一句简单的祝福，认真地送到你面前，所以准备了这份小小的秘密档案。希望当你打开它的时候，会忍不住笑一下。',
       '新的一岁，愿你有好好吃饭的胃口，有一夜好梦的安心，有去尝试新事物的勇气，也有做自己的自由。愿那些你期待的小事，都慢慢变成生活里的日常。',

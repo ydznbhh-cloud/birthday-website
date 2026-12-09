@@ -120,7 +120,6 @@
     $('#hero-image').title = birthdayLabel;
     $('#subject-birthday').textContent = `${C.birthday.replaceAll('-', '.')} / ${C.age} 岁`;
     $('.hero-postscript').textContent = `3 项趣味验证 · ${C.gifts.length} 份神秘礼物 · 1 封心意`;
-    if (!C.demoMode) $$('.demo-label').forEach(el => { el.hidden = true; });
   }
 
   function setupPassword() {
@@ -508,12 +507,12 @@
   }
 
   function voucher(gift) {
-    return `<article class="gift-detail voucher" id="detail-${esc(gift.id)}" hidden aria-labelledby="title-${esc(gift.id)}"><div class="voucher-visual"><img src="${esc(gift.image)}" alt="${esc(gift.imageAlt || gift.name)}" loading="lazy"><span class="mono">${esc(gift.voucherNumber)}</span></div><div class="voucher-copy"><p class="eyebrow">${esc(C.voucherTitle)}</p><h3 id="title-${esc(gift.id)}">${esc(gift.name)}</h3><p class="redeem-text">${esc(gift.redeemText)}</p><p>${esc(gift.description)}</p><h4>为什么想送给你？</h4><p class="reason">${esc(gift.reason)}</p><span class="stamp">${esc(gift.stamp)}</span>${C.demoMode && gift.note ? `<p class="demo-label">${esc(gift.note)}</p>` : ''}</div><div class="voucher-stub mono">BIRTHDAY GIFT VOUCHER · FOR ${esc(C.girlfriendNickname)} ONLY</div></article>`;
+    return `<article class="gift-detail voucher" id="detail-${esc(gift.id)}" hidden aria-labelledby="title-${esc(gift.id)}"><div class="voucher-visual"><img src="${esc(gift.image)}" alt="${esc(gift.imageAlt || gift.name)}" loading="lazy"><span class="mono">${esc(gift.voucherNumber)}</span></div><div class="voucher-copy"><p class="eyebrow">${esc(C.voucherTitle)}</p><h3 id="title-${esc(gift.id)}">${esc(gift.name)}</h3><p class="redeem-text">${esc(gift.redeemText)}</p><p>${esc(gift.description)}</p><h4>为什么想送给你？</h4><p class="reason">${esc(gift.reason)}</p><span class="stamp">${esc(gift.stamp)}</span></div><div class="voucher-stub mono">BIRTHDAY GIFT VOUCHER · FOR ${esc(C.girlfriendNickname)} ONLY</div></article>`;
   }
 
   function letter() {
     const L = C.letter;
-    return `<article id="detail-letter" class="gift-detail letter" hidden aria-labelledby="letter-title"><div class="letter-meta mono"><span>A LETTER, JUST FOR YOU.</span><time>${esc(L.date)}</time></div><h3 id="letter-title">${esc(L.title)}</h3>${C.demoMode ? '<p class="demo-label">以下是通用祝福示例。送出前，请在 config.js 写入你的专属情书。</p>' : ''}<div class="letter-body"><p>${esc(L.salutation)}</p>${L.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>${L.photo ? `<img class="letter-photo" src="${esc(L.photo)}" alt="${esc(L.photoAlt)}" loading="lazy">` : ''}<div class="letter-signature">${esc(L.signature)}<br><span class="mono">${esc(L.date)}</span></div><p class="letter-final">${esc(L.finalWish)}</p></article>`;
+    return `<article id="detail-letter" class="gift-detail letter" hidden aria-labelledby="letter-title"><div class="letter-meta mono"><span>A LETTER, JUST FOR YOU.</span><time>${esc(L.date)}</time></div><h3 id="letter-title">${esc(L.title)}</h3><div class="letter-body"><p>${esc(L.salutation)}</p>${L.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</div>${L.photo ? `<img class="letter-photo" src="${esc(L.photo)}" alt="${esc(L.photoAlt)}" loading="lazy">` : ''}<div class="letter-signature">${esc(L.signature)}<br><span class="mono">${esc(L.date)}</span></div><p class="letter-final">${esc(L.finalWish)}</p></article>`;
   }
 
   function setupGifts() {
