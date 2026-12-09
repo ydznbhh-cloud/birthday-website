@@ -273,7 +273,7 @@
     });
     $('#selection-count').textContent = `已选择 ${selection.size} 张`;
     $('#captcha-feedback').className = 'feedback success';
-    $('#captcha-feedback').textContent = '✓ 验证通过！系统确认：你就是全世界最可爱的小朋友。';
+    $('#captcha-feedback').textContent = `✓ 验证通过！系统确认：你就是全世界最可爱的${C.girlfriendNickname}。`;
     $('#captcha-submit span').textContent = stageIndex(state.stage) > stageIndex('captcha') ? '图像身份验证已完成' : '继续验证';
     $('#captcha-submit').disabled = stageIndex(state.stage) > stageIndex('captcha');
   }

@@ -134,7 +134,7 @@ heroImage: 'assets/images/memories/her.jpg',
 
 ```js
 letter: {
-  title: '写给我最喜欢的小朋友',
+  title: '写给我最喜欢的玮珈',
   date: '2026.05.20',
   salutation: '亲爱的某某：',
   paragraphs: [

@@ -4,12 +4,12 @@
  */
 window.BIRTHDAY_CONFIG = {
   // 基本资料：以下姓名、日期、年龄均为示例。
-  girlfriendName: '小朋友',
-  girlfriendNickname: '小朋友',
+  girlfriendName: '玮珈',
+  girlfriendNickname: '玮珈',
   myNickname: '你的男朋友',
   birthday: '2002-05-20', // YYYY-MM-DD
   age: 24,
-  websiteTitle: '给小朋友的生日秘密档案',
+  websiteTitle: '给玮珈的生日秘密档案',
   archiveNumber: 'BD-2026-0520',
   password: '0103', // 必须是字符串形式的四位数字，保留开头的 0。
   passwordHint: '这是一个对我们而言很特别的日子。',
@@ -30,7 +30,7 @@ window.BIRTHDAY_CONFIG = {
     { question: '这份生日档案的礼物，应该交给谁？', options: ['拿着正确口令的你', '最先路过的人', '档案管理员自己', '一只会开锁的小猫'], correctIndex: 0, explanation: '档案里每一份心意，从一开始就写着你的名字。' }
   ],
   scoreComments: [
-    { min: 100, title: '默契满分，偏爱也是。', text: '这位小朋友果然有备而来。下一关，请继续可爱！' },
+    { min: 100, title: '默契满分，偏爱也是。', text: '玮珈果然有备而来。下一关，请继续可爱！' },
     { min: 60, title: '记忆偶尔掉线，喜欢始终在线。', text: '小小失误不影响你是唯一收件人。礼物当然还是你的！' },
     { min: 0, title: '没关系，今天寿星说了算。', text: '记忆可以一起补，偏爱早就满分。继续收下这份惊喜吧。' }
   ],
@@ -62,9 +62,9 @@ window.BIRTHDAY_CONFIG = {
   ],
   voucherTitle: '专属生日礼物兑换券',
   letter: {
-    title: '写给我最喜欢的小朋友',
+    title: '写给我最喜欢的玮珈',
     date: '2026.05.20',
-    salutation: '亲爱的小朋友：',
+    salutation: '亲爱的玮珈：',
     // 每个字符串是一段正文。以下仅为通用生日祝福示例，没有编造共同经历。
     paragraphs: [
       '生日快乐。想把一句简单的祝福，认真地送到你面前，所以准备了这份小小的秘密档案。希望当你打开它的时候，会忍不住笑一下。',
