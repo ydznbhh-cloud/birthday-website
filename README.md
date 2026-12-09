@@ -2,7 +2,7 @@
 
 一份原生 HTML、CSS、JavaScript 编写的生日闯关网站。无需构建、数据库、npm 或第三方图片服务，猫咪照片和示例插画均保存在本地。
 
-**默认口令：`0103`。生日：`2026.12.24`。** 姓名、生日、情书、九宫格人像和拼图照片已个性化；首页人像、年龄、问题和礼物仍保留示例配置。送出前，请按需修改 `js/config.js`，完成替换后将 `demoMode` 设为 `false`。
+**默认口令：`0103`。生日：`2026.12.24`。** 玮珈 2005 年出生，本次生日满 21 岁。姓名、生日、年龄、问答、情书及照片已个性化；礼物仍保留示例配置。送出前，请按需修改 `js/config.js`，完成替换后将 `demoMode` 设为 `false`。
 
 ## 打开和运行
 
@@ -51,7 +51,7 @@ girlfriendName: '她的名字',
 girlfriendNickname: '你对她的昵称',
 myNickname: '你的昵称',
 birthday: '2026-12-24',
-age: 24,
+age: 21, // 2005 年出生，2026 年生日满 21 岁。
 websiteTitle: '给你的生日秘密档案',
 archiveNumber: 'BD-2026-1224',
 password: '0103',
@@ -73,7 +73,7 @@ demoMode: false,
 | 实物礼物 | `gifts[].image` | 接近正方形，主体完整 |
 | 情书合照 | `letter.photo` | 留空不显示，填写路径后自动展示 |
 
-当前拼图已使用你提供的合照，保存在 `assets/images/puzzle/memory.jpg`。原图与拼图片读取同一张照片，网页按拼图区尺寸居中显示，不修改原始图片文件。
+首页档案照使用你提供的新合照 `assets/images/memories/hero.jpg`，照片说明由 `heroImageAlt` 配置。滑块拼图仍使用此前的合照 `assets/images/puzzle/memory.jpg`。网页按展示区域居中显示，不修改原始图片文件。
 
 例如：
 
@@ -91,7 +91,7 @@ heroImage: 'assets/images/memories/her.jpg',
 
 ## 编辑情侣问答
 
-`questions` 中每项是一题，可设置 3～5 题（程序支持任意正整数题）。每题保留 A～D 四个选项：
+`questions` 中每项是一题，可设置 3～5 题（程序支持任意正整数题）。当前三题已替换为用户提供的回忆问答，正确答案依次为 B、C、B。每题保留 A～D 四个选项：
 
 ```js
 {

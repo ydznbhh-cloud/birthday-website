@@ -88,7 +88,7 @@ with sync_playwright() as p:
     expect(page.locator('#gifts')).to_be_hidden()
     record('02 密码验证', '错误、位数不足、退格修改、正确开锁均通过；礼物导航提前访问被阻止')
 
-    complete_quiz(page, [1, 0, 0])
+    complete_quiz(page, [1, 0, 1])
     expect(page.locator('.result-number')).to_contain_text('67')
     expect(page.locator('#question-score')).to_have_text('得分 2 / 3')
     record('03 问答计分', '两对一错得 2/3、67 分，错误解析和正确答案正常，答错可继续')
@@ -165,7 +165,7 @@ with sync_playwright() as p:
     touch = mobile.new_page()
     touch.goto(BASE)
     open_archive(touch)
-    complete_quiz(touch, [1,2,0])
+    complete_quiz(touch, [1,2,1])
     expect(touch.locator('.result-number')).to_contain_text('100')
     touch.locator('#quiz-next').click()
     solve_captcha(touch)

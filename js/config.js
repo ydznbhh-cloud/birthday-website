@@ -1,4 +1,4 @@
-/* 生日档案个性化配置。姓名、生日、情书、九宫格与拼图照片已个性化，首页人像、题目及礼物仍可替换。
+/* 生日档案个性化配置。姓名、生日、年龄、问答、情书与照片已个性化，礼物仍可替换。
  * 图片放在 assets/images 对应目录；路径相对于 index.html。
  * 纯前端生日小游戏，密码与照片验证不构成安全或隐私保护。
  */
@@ -8,7 +8,7 @@ window.BIRTHDAY_CONFIG = {
   girlfriendNickname: '玮珈',
   myNickname: '你的男朋友',
   birthday: '2026-12-24', // 本次生日日期，YYYY-MM-DD。
-  age: 24, // 示例年龄，请按实际情况修改。
+  age: 21, // 2005 年出生，2026 年生日满 21 岁。
   websiteTitle: '给玮珈的生日秘密档案',
   archiveNumber: 'BD-2026-1224',
   password: '0103', // 必须是字符串形式的四位数字，保留开头的 0。
@@ -21,13 +21,14 @@ window.BIRTHDAY_CONFIG = {
   storageKey: 'birthday-archive-v1',
   // 仅供开发：true 时出现快速跳关工具；送出前务必保持 false。
   debug: false,
-  heroImage: 'assets/images/memories/portrait.svg',
-  // 问答：示例不声称是真实经历。请换成 3～5 道属于你们的题。
+  heroImage: 'assets/images/memories/hero.jpg',
+  heroImageAlt: '用于生日档案首页的合照',
+  // 问答：以下题目与正确答案由用户提供，可继续编辑。
   // correctIndex 从 0 开始：0=A、1=B、2=C、3=D。每题仅计一次分。
   questions: [
-    { question: '先来道热身题：今天谁是全宇宙的主角？', options: ['路过的小猫', '当然是寿星本人', '蛋糕上的蜡烛', '礼物盒里的惊喜'], correctIndex: 1, explanation: '正确答案当然是你。今天所有的偏爱，都有一个共同的收件人。' },
-    { question: '如果快乐可以打包，最想给你装多少？', options: ['一小口，尝尝就好', '一整袋，刚刚够用', '装到溢出来，再多一点', '只在生日当天限量供应'], correctIndex: 2, explanation: '给你的快乐当然不设上限，也不只限今天。' },
-    { question: '这份生日档案的礼物，应该交给谁？', options: ['拿着正确口令的你', '最先路过的人', '档案管理员自己', '一只会开锁的小猫'], correctIndex: 0, explanation: '档案里每一份心意，从一开始就写着你的名字。' }
+    { question: '我们表明心意是什么日子？', options: ['11月2日', '12月13日', '1月3日', '12月15日'], correctIndex: 1, explanation: '12月13日，是我们表明心意的日子。' },
+    { question: '我们第一次单独见面是什么理由？', options: ['学习部活动', '运动会观众', '爬山搭子', '去教室自习'], correctIndex: 2, explanation: '正确答案是「爬山搭子」。' },
+    { question: '我最喜欢亲你哪里？', options: ['脸', '嘴', '胸', '手'], correctIndex: 1, explanation: '正确答案是嘴。' }
   ],
   scoreComments: [
     { min: 100, title: '默契满分，偏爱也是。', text: '玮珈果然有备而来。下一关，请继续可爱！' },

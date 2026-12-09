@@ -115,7 +115,7 @@
     $('#archive-name').textContent = `${C.girlfriendNickname} · 本人认证档案`;
     $('#subject-name').textContent = C.girlfriendName;
     $('#hero-image').src = C.heroImage;
-    $('#hero-image').alt = `${C.girlfriendNickname}的生日档案${C.demoMode ? '示例插画' : '照片'}`;
+    $('#hero-image').alt = C.heroImageAlt || `${C.girlfriendNickname}的生日档案照片`;
     const birthdayLabel = `${C.birthday.replaceAll('-', '.')} / ${C.age} 岁生日`;
     $('#hero-image').title = birthdayLabel;
     $('#subject-birthday').textContent = `${C.birthday.replaceAll('-', '.')} / ${C.age} 岁`;
