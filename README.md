@@ -73,6 +73,8 @@ demoMode: false,
 | 实物礼物 | `gifts[].image` | 接近正方形，主体完整 |
 | 情书合照 | `letter.photo` | 留空不显示，填写路径后自动展示 |
 
+当前拼图已使用你提供的合照，保存在 `assets/images/puzzle/memory.jpg`。原图与拼图片读取同一张照片，网页按拼图区尺寸居中显示，不修改原始图片文件。
+
 例如：
 
 ```js

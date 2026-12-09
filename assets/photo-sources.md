@@ -13,4 +13,4 @@ Pexels 允许免费使用其照片，包括在网站中使用；适用条款见 
 | `cat-5.jpg` | Burakcan Bakırcı | [好奇探头的猫咪](https://www.pexels.com/photo/curious-cat-looking-at-camera-20348787/) |
 | `cat-6.jpg` | Nika Benedictova | [绿眼睛孟加拉猫](https://www.pexels.com/photo/cat-with-green-eyes-looking-at-camera-20393801/) |
 
-人像、拼图和礼物占位插画为项目自带 SVG 素材。请在正式送出前按需替换为你们的照片和实际礼物。
+人像和礼物占位插画为项目自带 SVG 素材。拼图原图 `images/puzzle/memory.jpg` 为用户提供的合照，与上述 Pexels 素材无关。请在正式送出前按需替换其余占位素材。

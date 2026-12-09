@@ -66,7 +66,7 @@ with sync_playwright() as p:
     context.close()
 
     context=browser.new_context(reduced_motion='reduce')
-    configure(context,CONFIG.replace('debug: false','debug: true').replace("image: 'assets/images/puzzle/memory.svg'","image: 'assets/images/puzzle/does-not-exist.jpg'"))
+    configure(context,CONFIG.replace('debug: false','debug: true').replace("image: 'assets/images/puzzle/memory.jpg'","image: 'assets/images/puzzle/does-not-exist.jpg'"))
     page=context.new_page()
     page.goto(BASE)
     page.locator('[data-debug="puzzle"]').click()

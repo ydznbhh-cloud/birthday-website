@@ -1,4 +1,4 @@
-/* 生日档案个性化配置。姓名、生日和情书已个性化，人像、题目及礼物仍可替换。
+/* 生日档案个性化配置。姓名、生日、情书与拼图照片已个性化，其他人像、题目及礼物仍可替换。
  * 图片放在 assets/images 对应目录；路径相对于 index.html。
  * 纯前端生日小游戏，密码与照片验证不构成安全或隐私保护。
  */
@@ -49,8 +49,8 @@ window.BIRTHDAY_CONFIG = {
   ],
   shuffleCaptcha: true,
   puzzle: {
-    image: 'assets/images/puzzle/memory.svg',
-    alt: '窗边和小猫一起看风景的女孩（示例插画）',
+    image: 'assets/images/puzzle/memory.jpg',
+    alt: '用于生日拼图的合照',
     // 内部 600×400 画布，目标位置随机生成于中部，不在最右侧。
     tolerance: 12 // 约为画布宽度的 2%，移动端仍可轻松完成。
   },
