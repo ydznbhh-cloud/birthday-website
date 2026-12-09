@@ -1,4 +1,4 @@
-/* 生日档案个性化配置。姓名、生日、情书与拼图照片已个性化，其他人像、题目及礼物仍可替换。
+/* 生日档案个性化配置。姓名、生日、情书、九宫格与拼图照片已个性化，首页人像、题目及礼物仍可替换。
  * 图片放在 assets/images 对应目录；路径相对于 index.html。
  * 纯前端生日小游戏，密码与照片验证不构成安全或隐私保护。
  */
@@ -35,16 +35,16 @@ window.BIRTHDAY_CONFIG = {
     { min: 0, title: '没关系，今天寿星说了算。', text: '记忆可以一起补，偏爱早就满分。继续收下这份惊喜吧。' }
   ],
   // 九宫格：id 必须唯一；isCorrect:true 代表要选中的女朋友照片。
-  // 保留 9 张：3 张人像占位插画 + 6 张本地猫咪照片。照片来源见 assets/photo-sources.md。
+  // 保留 9 张：3 张用户提供的人像照片 + 6 张本地猫咪照片。照片来源见 assets/photo-sources.md。
   captchaImages: [
     { id: 'cat-1', src: 'assets/images/captcha/cat-1.jpg', alt: '黑白猫看着镜头的照片', isCorrect: false },
-    { id: 'girl-1', src: 'assets/images/captcha/girl-1.svg', alt: '女孩示例插画一', isCorrect: true },
+    { id: 'girl-1', src: 'assets/images/captcha/girl-1.jpg', alt: '玮珈的人像照片一', isCorrect: true },
     { id: 'cat-2', src: 'assets/images/captcha/cat-2.jpg', alt: '绿眼睛虎斑猫的照片', isCorrect: false },
     { id: 'cat-3', src: 'assets/images/captcha/cat-3.jpg', alt: '户外小猫看向镜头的照片', isCorrect: false },
-    { id: 'girl-2', src: 'assets/images/captcha/girl-2.svg', alt: '女孩示例插画二', isCorrect: true },
+    { id: 'girl-2', src: 'assets/images/captcha/girl-2.jpg', alt: '玮珈的人像照片二', isCorrect: true },
     { id: 'cat-4', src: 'assets/images/captcha/cat-4.jpg', alt: '坐在地面上的黑猫照片', isCorrect: false },
     { id: 'cat-5', src: 'assets/images/captcha/cat-5.jpg', alt: '好奇探头的小猫照片', isCorrect: false },
-    { id: 'girl-3', src: 'assets/images/captcha/girl-3.svg', alt: '女孩示例插画三', isCorrect: true },
+    { id: 'girl-3', src: 'assets/images/captcha/girl-3.jpg', alt: '玮珈的人像照片三', isCorrect: true },
     { id: 'cat-6', src: 'assets/images/captcha/cat-6.jpg', alt: '室内绿眼睛孟加拉猫照片', isCorrect: false }
   ],
   shuffleCaptcha: true,
