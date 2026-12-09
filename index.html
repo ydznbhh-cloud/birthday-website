@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#202C28">
+  <meta name="description" content="一份等待寿星本人开启的生日秘密档案。">
+  <title>给小朋友的生日秘密档案</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-lock" viewBox="0 0 48 48"><path class="lock-shackle" d="M15 21v-7a9 9 0 0 1 18 0v7"/><rect x="10" y="21" width="28" height="23" rx="3"/><circle cx="24" cy="31" r="2"/><path d="M24 33v5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 48 48"><path d="m24 2 5 15 15-5-10 12 10 12-15-5-5 15-5-15-15 5 10-12L4 12l15 5Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 64 64"><path class="gift-lid" d="M8 25h48v11H8zM32 25C12 25 13 8 22 12c7 3 10 13 10 13Zm0 0c20 0 19-17 10-13-7 3-10 13-10 13Z"/><path d="M12 36v23h40V36M32 25v34"/></symbol>
+    <symbol id="i-letter" viewBox="0 0 64 64"><path d="M7 20h50v34H7zM7 20l25 21 25-21M7 54l18-18m32 18L39 36M18 28V8h28v20M24 16h16m-16 7h12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 48 48"><path d="M5 14V8h16l5 6h17v28H5ZM5 20h38"/></symbol>
+  </svg>
+
+  <div id="gate" class="gate">
+    <header class="gate-header"><a class="brand" href="./" aria-label="生日档案首页"><span class="brand-mark">b.</span><span>BIRTHDAY ARCHIVE<br><small>一份只属于你的生日档案</small></span></a><span class="gate-header-note mono">PRIVATE EDITION · <span data-year></span></span></header>
+    <main class="gate-main">
+      <div class="gate-margin mono" aria-hidden="true">SOMETHING WONDERFUL IS WAITING FOR YOU.</div>
+      <section class="password-card" aria-labelledby="password-title">
+        <div class="card-topline"><span class="stamp">机密档案 · 仅限本人</span><span class="mono file-mini" data-file></span></div>
+        <div class="lock-badge"><svg class="icon lock-icon"><use href="#i-lock"/></svg><span class="tiny-star">✳</span></div>
+        <p class="eyebrow">身份核验中 <span>/</span> 请提交生日口令</p>
+        <h1 id="password-title">有一份惊喜，<br>等你来<span class="red">解密。</span></h1>
+        <p class="gate-description">请输入档案密码，开启你的专属生日计划。</p>
+        <form id="password-form" novalidate>
+          <label for="password" class="input-caption"><span>四位数字口令</span><span class="mono">MM / DD</span></label>
+          <input id="password" name="birthday-password" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="· · · ·" aria-describedby="password-hint password-message" required>
+          <p id="password-hint" class="password-hint"></p>
+          <button class="button dark full" id="password-submit" type="submit"><span>验证身份</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <p id="password-message" class="status-message" aria-live="polite"></p>
+          <div id="loading-bar" class="loading-bar" hidden><span></span></div>
+        </form>
+        <div class="card-foot"><span class="mini-lock">▣</span> 本档案仅对指定寿星开放 <span class="mono">01 — 08</span></div>
+      </section>
+      <aside class="gate-note"><span class="note-star">✳</span><span>不是每一天都特别，<br>但今天，你是主角。</span><span class="note-line" aria-hidden="true">↗</span></aside>
+    </main>
+    <footer class="gate-footer mono"><span>FILED WITH LOVE. OPENED BY YOU.</span><span>为你准备 · 待你开启 <i></i></span></footer>
+  </div>
+
+  <div id="archive" hidden>
+    <header class="site-header"><a class="brand" href="#hero"><span class="brand-mark">b.</span><span><span id="archive-name"></span><br><small>BIRTHDAY ARCHIVE · <span data-year></span></small></span></a><nav aria-label="档案导航"><button data-nav="hero">本人认证</button><button data-nav="quiz">趣味验证</button><button data-nav="gifts">神秘礼物 <span class="nav-lock">↗</span></button></nav><button id="music-toggle" class="music-toggle" hidden aria-pressed="false" aria-label="开启背景音乐">♫</button></header>
+    <main>
+      <section id="hero" class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> 寿星专属通道已开启 <span class="mono">/ <span data-file></span></span></p><h1 id="hero-title">请证明你是<br>我最喜欢的<span class="hero-small">那个人，</span><br>领取你的<span class="red underline">神秘礼物</span><span class="red">。</span></h1><p class="hero-description">系统检测到一份专属于你的生日档案。<br>为防止礼物被其他可爱的人冒领，<br>请先完成以下身份验证。</p><button id="begin-button" class="button dark"><span>开始身份认证</span><svg class="icon"><use href="#i-arrow"/></svg></button><p class="hero-postscript mono">3 项趣味验证 · 2 份神秘礼物 · 1 封心意</p></div>
+        <div class="hero-visual"><div class="folder-tab mono">BIRTHDAY / SPECIAL FILE</div><div class="dossier"><div class="dossier-top"><span class="mono">SUBJECT NO. 001</span><svg class="icon"><use href="#i-star"/></svg></div><div class="portrait-frame"><img id="hero-image" src="assets/images/memories/portrait.svg" alt="生日档案示例插画：抱着小猫的女孩"><span class="photo-label mono">THE ONE & ONLY.</span></div><div class="dossier-caption"><div><span class="eyebrow">本次档案主角</span><strong id="subject-name"></strong></div><span class="round-stamp">全世界<br>最可爱<br><small>CERTIFIED</small></span></div><div class="dossier-bottom mono"><span id="subject-birthday"></span><span>KEEP FOREVER ♡</span></div></div><span class="visual-sticker">生日快乐！<br><small>HAPPY BIRTHDAY</small></span><span class="hand-note">特别的人，值得特别对待。</span></div>
+      </section>
+      <div class="progress-wrap"><div class="progress-inner"><span class="progress-label mono">YOUR BIRTHDAY MISSION</span><ol id="mission-progress"><li data-step="quiz"><span>01</span>专属记忆</li><li data-step="captcha"><span>02</span>可爱认证</li><li data-step="puzzle"><span>03</span>照片拼图</li><li data-step="unlock"><span>04</span>惊喜签收</li></ol></div></div>
+
+      <section id="quiz" class="chapter sage" hidden aria-labelledby="quiz-title"><div class="section-wrap chapter-layout"><div class="chapter-heading"><p class="eyebrow">第一关 / 专属记忆验证</p><h2 id="quiz-title">想解锁礼物<br>可没那么简单<span class="red">……</span><br><span class="serif">接招吧！</span></h2><p>有些答案，<br>只有我们心里最清楚。</p><div class="chapter-doodle" aria-hidden="true">Q<span>＋</span>A</div><p class="demo-label">示例问题 · 可在配置中换成我们的故事</p></div><div class="test-card" id="quiz-card"><div class="test-card-top mono"><span id="question-count"></span><span id="question-score"></span></div><div id="quiz-content"></div><div id="quiz-feedback" class="feedback" aria-live="polite"></div><button id="quiz-next" class="button dark full" disabled><span>下一题</span><svg class="icon"><use href="#i-arrow"/></svg></button></div></div></section>
+
+      <section id="captcha" class="chapter" hidden aria-labelledby="captcha-title"><div class="section-wrap chapter-layout"><div class="chapter-heading"><p class="eyebrow">第二关 / 图像身份验证</p><h2 id="captcha-title">请找出图片中<br>最可爱的<span class="red">小猫咪</span><span class="asterisk">✳</span></h2><p>请仔细辨认以下图片，多选。<br>提示：有一种小猫咪，不一定有尾巴。</p><p class="demo-label">演示素材：选中三张女孩插画<br>正式使用时替换成她的照片</p></div><div class="test-card captcha-card"><div class="test-card-top"><span class="mono">HUMAN? NO, MY FAVORITE.</span><span id="selection-count">已选择 0 张</span></div><div id="photo-grid" class="photo-grid"></div><div id="captcha-feedback" class="feedback" aria-live="polite">请选择所有符合条件的图片。</div><button id="captcha-submit" class="button dark full"><span>确认，就是这些</span><svg class="icon"><use href="#i-arrow"/></svg></button></div></div></section>
+
+      <section id="puzzle" class="chapter pale-blue" hidden aria-labelledby="puzzle-title"><div class="section-wrap chapter-layout"><div class="chapter-heading"><p class="eyebrow">第三关 / 滑块拼图验证</p><h2 id="puzzle-title">把这一块<span class="red">心动，</span><br>放回原来的位置。</h2><p>拖动下方滑块，将照片拼完整。<br>这一小块，只能由你补上。</p><div class="puzzle-note"><svg class="icon"><use href="#i-folder"/></svg><span>照片里的日常，<br>也可以是珍藏。</span></div></div><div class="test-card"><div class="test-card-top mono"><span>COMPLETE THE MEMORY</span><span>NO. 003</span></div><div id="puzzle-board" class="puzzle-board"><img id="puzzle-photo" alt="用于生日拼图的示例插画"><svg class="puzzle-overlay" viewBox="0 0 600 400" aria-hidden="true"><defs><clipPath id="piece-clip"><path id="piece-clip-path"/></clipPath></defs><path id="puzzle-hole"/><g id="puzzle-piece"><image id="puzzle-piece-image" x="0" y="0" width="600" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#piece-clip)"/><path id="puzzle-piece-outline"/></g></svg><span class="puzzle-photo-label mono">A LITTLE PIECE OF US.</span></div><div id="puzzle-slider" class="puzzle-slider" role="slider" tabindex="0" aria-label="拖动拼图，左右方向键微调，回车确认" aria-valuemin="0" aria-valuemax="480" aria-valuenow="0"><span id="slider-instruction">按住滑块，拼回这一片回忆</span><div id="slider-fill"></div><span id="slider-handle"><svg class="icon"><use href="#i-arrow"/></svg></span></div><div id="puzzle-feedback" class="feedback" aria-live="polite">拖动松手后验证，也支持方向键和回车。</div><button id="puzzle-next" class="button dark full" hidden><span>拼好了，去签收惊喜</span><svg class="icon"><use href="#i-arrow"/></svg></button></div></div></section>
+
+      <section id="unlock" class="chapter unlock-section" hidden aria-labelledby="unlock-title"><div class="section-wrap unlock-content"><p class="eyebrow"><span class="status-dot"></span> 身份确认完成 / 生日档案已解锁</p><div class="unlock-emblem" aria-hidden="true"><svg class="icon"><use href="#i-gift"/></svg><span>✳</span></div><h2 id="unlock-title">验证通过，<br>寿星本人<span class="red">请签收。</span></h2><p>有认真准备，也有一点点藏不住的期待。<br>现在，这份生日惊喜终于可以揭晓了。</p><button id="hold-button" class="hold-button"><span id="hold-fill"></span><span id="hold-label">长按 2 秒，解锁你的生日礼物</span><span class="hold-symbol">＋</span></button><p id="hold-feedback" class="mono" aria-live="polite">PRESS & HOLD · 好事情，值得多等两秒</p></div></section>
+
+      <section id="gifts" class="chapter gifts-section" hidden aria-labelledby="gifts-title"><div class="section-wrap"><div class="gifts-heading"><div><p class="eyebrow">最终章 / 一些偏爱，正式送达</p><h2 id="gifts-title">给你的<span class="serif red">生日心意。</span></h2></div><span class="stamp">寿星本人 · 已签收</span></div><p class="gifts-intro">每一份都有它的理由。慢慢拆，今天的惊喜都属于你。</p><div id="gift-grid" class="gift-grid"></div><div id="gift-details"></div></div></section>
+    </main>
+    <footer class="site-footer section-wrap"><span class="brand-mark">b.</span><p>不是所有日子都值得记录，<br>但与你有关的，我都想好好收藏。</p><div class="mono"><span>MADE WITH LOVE, JUST FOR YOU.</span><span data-file></span></div></footer>
+  </div>
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><div class="noscript">这份生日惊喜需要 JavaScript。请在浏览器中开启 JavaScript 后重新打开。</div></noscript>
+</body>
+</html>

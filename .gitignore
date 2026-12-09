@@ -1,0 +1,14 @@
+# 本地缓存和操作系统临时文件
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+
+# 不提交本机凭据与编辑器个人配置
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
