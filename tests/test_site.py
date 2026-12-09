@@ -139,7 +139,11 @@ with sync_playwright() as p:
         page.locator(f'[data-gift="{id}"]').click()
         expect(page.locator(f'#detail-{id}')).to_be_visible()
         expect(page.locator(f'[data-gift="{id}"]')).to_have_attribute('aria-expanded','true')
-    record('07 礼物卡片', '两份独立兑换券可展开，图片和文案存在，开启状态保留，可重复查看')
+        if id == 'gift-a':
+            expect(page.locator('#title-gift-a')).to_have_text('这份礼物，会回应你。')
+            page.locator('[data-reveal-gift="gift-a"]').click()
+            expect(page.locator('#title-gift-a')).to_have_text('送你一辆新车，陪你继续出发。')
+    record('07 礼物卡片', '礼物 A 钥匙与电动车两步揭晓正常，礼物 B 与情书可独立开启并重复查看')
     expect(page.locator('.letter-body p')).to_have_count(6)
     expect(page.locator('.letter-final')).to_be_visible()
     record('08 生日情书', '完整正文六段、日期、称呼、落款、祝福可阅读；可选合照留空不占位')

@@ -1,4 +1,4 @@
-/* 生日档案个性化配置。姓名、生日、年龄、问答、情书与照片已个性化，礼物仍可替换。
+/* 生日档案个性化配置。礼物 A 为现场钥匙揭晓，礼物 B 可继续替换。
  * 图片放在 assets/images 对应目录；路径相对于 index.html。
  * 纯前端生日小游戏，密码与照片验证不构成安全或隐私保护。
  */
@@ -56,7 +56,31 @@ window.BIRTHDAY_CONFIG = {
   holdDuration: 2000, // 长按毫秒数，默认两秒。
   // 可增删礼物，最后一封信由程序自动添加。
   gifts: [
-    { id: 'gift-a', label: '神秘礼物 A', name: '把日常拍成喜欢的样子', image: 'assets/images/gifts/camera.svg', imageAlt: '复古相机插画', description: '一台记录日常的小相机。装下晴天、晚饭，以及所有想留住的普通瞬间。', reason: '愿你眼里每一个值得收藏的画面，都有地方好好保存。', voucherNumber: 'BD-GIFT-001', stamp: '专属偏爱', redeemText: '请凭此券向你的男朋友兑换礼品' },
+    {
+      id: 'gift-a', label: '神秘礼物 A',
+      voucherTitle: '专属生日惊喜领取券',
+      name: '这份礼物，会回应你。',
+      image: 'assets/images/gifts/key-envelope.svg',
+      imageAlt: '纸袋里露出一把钥匙的插画',
+      description: '向我伸出手，接过为你准备的那把钥匙。\n按一下，听听是谁在回应你。',
+      reason: '想把对你的喜欢，放进以后每天都用得上的日常里。',
+      voucherNumber: 'BD-GIFT-001', stamp: '寿星专属 · 现场领取',
+      redeemText: '领取方式：先抬头，看着我。',
+      // 第二步：她听到现场车响后手动点击确认，才会显示以下内容。
+      // 后续实车照片只需替换 reveal.image，第一步钥匙图片保持不变。
+      reveal: {
+        buttonText: '我听见啦，揭晓礼物',
+        voucherTitle: '专属生日礼物兑换券',
+        name: '送你一辆新车，陪你继续出发。',
+        image: 'assets/images/gifts/electric-scooter.svg',
+        imageAlt: '一辆奶油白电动车的插画',
+        redeemText: '送给今天的寿星，也送给以后每一天的你。',
+        description: '你的车已经很旧了，这件事我一直记着。\n\n想让你以后每一次出门，都轻松一点。新的一岁，希望你骑着喜欢的车，去想去的地方。',
+        reasonTitle: '给以后的每一天',
+        reason: '愿你每一次出发都开心，每一次回家都平安。',
+        stamp: '玮珈专属 · 已送达'
+      }
+    },
     { id: 'gift-b', label: '神秘礼物 B', name: '送你一小束永远的春天', image: 'assets/images/gifts/flowers.svg', imageAlt: '一束鲜花的插画', description: '一束为今天挑选的花。愿看到它的时候，你总能记起自己被认真惦记着。', reason: '因为可爱的你，值得生活里那些好看、柔软又没有理由的小美好。', voucherNumber: 'BD-GIFT-002', stamp: '生日限定', redeemText: '请凭此券向你的男朋友兑换礼品' }
   ],
   voucherTitle: '专属生日礼物兑换券',

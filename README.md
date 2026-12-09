@@ -36,6 +36,7 @@ birthday-website/
     create-demo-assets.py    原创 SVG 示例素材生成脚本，可忽略
   tests/test_site.py          开发可选：浏览器流程测试
   tests/test_edge_cases.py    开发可选：保存、键盘、图片回退测试
+  tests/test_gift_reveal.py   开发可选：现场礼物两步揭晓测试
   tests/results.json         最近一次测试结果
   previews/                  桌面和手机截图（不属于运行依赖）
   CHECKS.md                  分项检查结果与验证范围
@@ -125,8 +126,15 @@ heroImage: 'assets/images/memories/her.jpg',
 | `voucherNumber` | 独立兑换券编号 |
 | `stamp` | 朱红色专属印章文字 |
 | `redeemText` | “请凭此券向你的男朋友兑换礼品”等文案 |
+| `voucherTitle` / `reasonTitle` | 可选，覆盖该张券的顶部标题和理由标题 |
 
 `voucherTitle` 控制所有兑换券的顶部标题。已拆礼物会变成鼠尾草绿，并可反复查看；无需填写真实价格或交易信息。
+
+礼物 A 已设置为现场两步揭晓。先显示钥匙纸袋与“先抬头，看着我”，你现场递出钥匙，让她按下实体钥匙；她点“我听见啦，揭晓礼物”后，网页才显示电动车与完整心意。网页不会播放车响，也不连接或控制实车。
+
+第一步的图片、标题和文案位于 `gifts[0]`；第二步位于 `gifts[0].reveal`，支持 `buttonText`、`voucherTitle`、`name`、`image`、`imageAlt`、`redeemText`、`description`、`reasonTitle`、`reason`、`stamp`。当前图片为本地 SVG 插画，正式实车照只需放进 `assets/images/gifts/` 并修改 `reveal.image`，同时更新 `reveal.imageAlt`。不要改第一步图片为实车照片，以保留现场揭晓。
+
+第二步图片与文案在确认后才加入页面，不提前加载电动车图片。打开卡片后再次查看会保留当前阶段；开启 `persistProgress` 后，刷新也会记住是否已揭晓。默认刷新仍从口令重新开始。普通礼物不设置 `reveal` 字段即可。
 
 ## 填写生日情书
 
@@ -199,6 +207,7 @@ music: { src: 'assets/music/birthday.mp3', volume: 0.35 }
 python -m pip install playwright
 python -X utf8 tests/test_site.py
 python -X utf8 tests/test_edge_cases.py
+python -X utf8 tests/test_gift_reveal.py
 ```
 
 测试使用已安装的 Microsoft Edge，无需下载额外浏览器。此依赖只属于开发测试，网站运行完全不需要 Python 或 Playwright。测试以默认示例配置运行；更改个人资料后需对应修改测试数据。

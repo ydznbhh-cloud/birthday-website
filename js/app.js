@@ -5,7 +5,7 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const stages = ['password', 'welcome', 'quiz', 'captcha', 'puzzle', 'unlock', 'gifts'];
-  const freshState = () => ({ stage: 'password', answers: [], captchaPassed: false, puzzlePassed: false, giftsUnlocked: false, openedGifts: [] });
+  const freshState = () => ({ stage: 'password', answers: [], captchaPassed: false, puzzlePassed: false, giftsUnlocked: false, openedGifts: [], revealedGifts: [] });
   let state = freshState();
   let quizIndex = 0;
   let passwordBusy = false;
@@ -49,7 +49,13 @@
       if (stageIndex(s.stage) >= stageIndex('unlock') && s.puzzlePassed !== true) return;
       if (s.stage === 'gifts' && s.giftsUnlocked !== true) return;
       const knownIds = [...C.gifts.map(g => g.id), 'letter'];
-      state = { ...freshState(), ...s, openedGifts: s.openedGifts.filter(id => knownIds.includes(id)) };
+      const revealIds = C.gifts.filter(g => g.reveal).map(g => g.id);
+      const revealed = Array.isArray(s.revealedGifts) ? s.revealedGifts : [];
+      state = {
+        ...freshState(), ...s,
+        openedGifts: s.openedGifts.filter(id => knownIds.includes(id)),
+        revealedGifts: revealed.filter(id => revealIds.includes(id) && s.openedGifts.includes(id))
+      };
       quizIndex = Math.min(state.answers.length, C.questions.length);
     } catch { /* 损坏或过期的本地记录不会阻止进入。 */ }
   }
@@ -506,8 +512,33 @@
     setTimeout(() => { $('#confetti').innerHTML = ''; }, 4500);
   }
 
+  function voucherBody(gift) {
+    const isRevealed = state.revealedGifts.includes(gift.id);
+    const content = isRevealed && gift.reveal ? { ...gift, ...gift.reveal } : gift;
+    const revealButton = gift.reveal && !isRevealed
+      ? `<button class="button gift-reveal-button" data-reveal-gift="${esc(gift.id)}" aria-controls="detail-${esc(gift.id)}"><span>${esc(gift.reveal.buttonText || '我听见啦，揭晓礼物')}</span>${icon('arrow')}</button>` : '';
+    return `<div class="voucher-visual"><img src="${esc(content.image)}" alt="${esc(content.imageAlt || content.name)}" loading="lazy"><span class="mono">${esc(gift.voucherNumber)}</span></div><div class="voucher-copy"><p class="eyebrow">${esc(content.voucherTitle || C.voucherTitle)}</p><h3 id="title-${esc(gift.id)}">${esc(content.name)}</h3><p class="redeem-text">${esc(content.redeemText)}</p><p class="gift-description">${esc(content.description)}</p><h4>${esc(content.reasonTitle || '为什么想送给你？')}</h4><p class="reason">${esc(content.reason)}</p>${revealButton}<span class="stamp">${esc(content.stamp)}</span></div><div class="voucher-stub mono">BIRTHDAY GIFT VOUCHER · FOR ${esc(C.girlfriendNickname)} ONLY</div>`;
+  }
+
   function voucher(gift) {
-    return `<article class="gift-detail voucher" id="detail-${esc(gift.id)}" hidden aria-labelledby="title-${esc(gift.id)}"><div class="voucher-visual"><img src="${esc(gift.image)}" alt="${esc(gift.imageAlt || gift.name)}" loading="lazy"><span class="mono">${esc(gift.voucherNumber)}</span></div><div class="voucher-copy"><p class="eyebrow">${esc(C.voucherTitle)}</p><h3 id="title-${esc(gift.id)}">${esc(gift.name)}</h3><p class="redeem-text">${esc(gift.redeemText)}</p><p>${esc(gift.description)}</p><h4>为什么想送给你？</h4><p class="reason">${esc(gift.reason)}</p><span class="stamp">${esc(gift.stamp)}</span></div><div class="voucher-stub mono">BIRTHDAY GIFT VOUCHER · FOR ${esc(C.girlfriendNickname)} ONLY</div></article>`;
+    return `<article class="gift-detail voucher${state.revealedGifts.includes(gift.id) ? ' revealed' : ''}" id="detail-${esc(gift.id)}" hidden aria-labelledby="title-${esc(gift.id)}">${voucherBody(gift)}</article>`;
+  }
+
+  function revealGift(id) {
+    if (state.stage !== 'gifts' || !state.giftsUnlocked || !state.openedGifts.includes(id) || state.revealedGifts.includes(id)) return;
+    const gift = C.gifts.find(g => g.id === id);
+    const detail = document.getElementById(`detail-${id}`);
+    if (!gift?.reveal || !detail || detail.hidden) return;
+    state.revealedGifts.push(id);
+    save();
+    // 确认后才创建第二步的图片与文案，不提前请求实车图片。
+    detail.innerHTML = voucherBody(gift);
+    detail.classList.add('revealed', 'reveal-animation');
+    const heading = document.getElementById(`title-${id}`);
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    openGift(id, true);
+    setTimeout(() => detail.classList.remove('reveal-animation'), 650);
   }
 
   function letter() {
@@ -519,6 +550,10 @@
     const gifts = [...C.gifts, { id: 'letter', label: '一封只写给你的信' }];
     $('#gift-grid').innerHTML = gifts.map((gift, index) => `<button class="gift-card" data-gift="${esc(gift.id)}" aria-expanded="false" aria-controls="detail-${esc(gift.id)}"><span class="gift-code mono">${gift.id === 'letter' ? 'THE LAST, BUT NOT LEAST.' : `SURPRISE ${String(index + 1).padStart(2, '0')}`}</span>${icon(gift.id === 'letter' ? 'letter' : 'gift')}<strong>${esc(gift.label)}</strong><span class="gift-action">点击拆开 ＋</span></button>`).join('');
     $('#gift-details').innerHTML = C.gifts.map(voucher).join('') + letter();
+    $('#gift-details').addEventListener('click', event => {
+      const button = event.target.closest('[data-reveal-gift]');
+      if (button) revealGift(button.dataset.revealGift);
+    });
     $$('.gift-card').forEach(button => button.addEventListener('click', () => {
       if (state.stage !== 'gifts' || !state.giftsUnlocked) return;
       const id = button.dataset.gift;
@@ -540,7 +575,7 @@
     if (!button || !detail) return;
     button.classList.add('opened');
     button.setAttribute('aria-expanded', 'true');
-    button.querySelector('.gift-action').textContent = '已开启 · 再看一次';
+    button.querySelector('.gift-action').textContent = state.revealedGifts.includes(id) ? '已揭晓 · 再看一次' : '已开启 · 再看一次';
     detail.hidden = false;
     if (scroll) requestAnimationFrame(() => detail.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' }));
   }

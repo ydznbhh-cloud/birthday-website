@@ -80,6 +80,12 @@
 
 已删除礼物兑换券与情书的示例、待填写和替换说明，移除相关渲染逻辑及演示开关。页面全部章节的生成内容与图片说明均已检查，没有制作提示节点或相关文案；密码、答题、拼图和长按等操作说明保留，完整闯关检查通过。修改方法仅保留在 README 和源代码注释中。
 
+## 本次更新：礼物 A 现场两步揭晓
+
+第一步显示钥匙纸袋、“这份礼物，会回应你”和现场领取指引。确认前不生成第二步内容、不请求电动车图片。完成所有关卡、长按解锁并打开礼物 A 后，点击“我听见啦，揭晓礼物”才切换到电动车插画和完整赠礼文案，页面不播放车响。
+
+提前触发、未打开卡片时触发均不会揭晓；双击只揭晓一次，再次查看保持第二步。开启进度保存后分别测试了第一步与第二步刷新恢复，默认刷新仍重置。键盘确认、320/390/430/768/1440px 布局与完整闯关流程均通过。`tests/test_gift_reveal.py` 可复测，`previews/gift-a-*.png` 提供两阶段预览。
+
 ## 复测命令
 
 先在项目目录启动 `python -m http.server 8080 --bind 127.0.0.1`，再运行：
@@ -89,6 +95,7 @@ node --check js/app.js
 node --check js/config.js
 python -X utf8 tests/test_site.py
 python -X utf8 tests/test_edge_cases.py
+python -X utf8 tests/test_gift_reveal.py
 ```
 
 浏览器测试需要可选开发依赖 Playwright 和本机 Microsoft Edge；最终网站不需要这些依赖。截图保存在 `previews/`，`tests/capture_preview.py` 可重新截取正常动画结束后的入口和首页。

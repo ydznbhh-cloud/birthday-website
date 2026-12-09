@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#d6e1dc"/>
+  <circle cx="302" cy="289" r="220" fill="#f1ead7"/>
+  <path d="M70 451h466" fill="none" stroke="#a8b7a4" stroke-width="1.5"/>
+  <ellipse cx="302" cy="462" rx="211" ry="17" fill="#202c28" opacity=".1"/>
+  <g stroke="#202c28" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="3">
+      <circle cx="151" cy="421" r="56" fill="#263b32"/>
+      <circle cx="151" cy="421" r="37" fill="#a8b6a6"/>
+      <circle cx="151" cy="421" r="24" fill="#e9e0d1"/>
+      <circle cx="151" cy="421" r="9" fill="#568ba5"/>
+      <circle cx="451" cy="421" r="56" fill="#263b32"/>
+      <circle cx="451" cy="421" r="37" fill="#a8b6a6"/>
+      <circle cx="451" cy="421" r="24" fill="#e9e0d1"/>
+      <circle cx="451" cy="421" r="9" fill="#568ba5"/>
+      <path d="m400 296 51 125m-300 0 73-98 79 96H151" fill="none" stroke="#617c68" stroke-width="13"/>
+      <path d="M181 358h163l21 32H176Z" fill="#c4d1bb"/>
+      <path d="M111 373q26-44 93-31l104 5-16 55H122Z" fill="#f4eee2"/>
+      <path d="M119 373q27-22 77-13" fill="none" stroke="#92a58a" stroke-width="4"/>
+      <path d="m194 281 80-11q21 1 29 24l29 53 36 11 16-46-21-33q-17-28-6-52h38q-4 28 10 53l26 44q14 33-17 63l-52 14H202q-36-1-36-38l6-56Z" fill="#f4eee2"/>
+      <path d="m210 299 58-7 25 48-82 3q-23-18-1-44Z" fill="#becdb6" stroke="#71866a" stroke-width="1.8"/>
+      <path d="M218 310h38m-41 11h47" fill="none" stroke="#8ca380" stroke-width="2"/>
+      <rect x="178" y="256" width="124" height="26" rx="11" fill="#34493c"/>
+      <path d="M364 222q-4-18 17-22h39l13 17-17 13h-50Z" fill="#c4d1bb"/>
+      <rect x="404" y="205" width="24" height="19" rx="6" fill="#f4dfab"/>
+      <path d="M381 204v-21l-24-14m59 34 18-27" fill="none" stroke-width="4"/>
+      <ellipse cx="349" cy="165" rx="15" ry="9" fill="#9bb5af" transform="rotate(18 349 165)"/>
+      <ellipse cx="440" cy="170" rx="15" ry="9" fill="#9bb5af" transform="rotate(-15 440 170)"/>
+      <path d="M416 254h77l-8 51h-59Z" fill="#aabf9e"/>
+      <path d="M420 268h70m-67 15h65m-55-28 5 47m16-47v47m18-47-3 47" fill="none" stroke="#627c5d" stroke-width="1.4"/>
+      <path d="M417 369q37-27 78 10" fill="none" stroke="#f4eee2" stroke-width="13"/>
+      <path d="m310 399-6 33m-16 2h28" fill="none" stroke-width="4"/>
+      <circle cx="376" cy="297" r="10" fill="#e65b38" stroke="none"/>
+      <path d="m372 295 4 4 5-6" fill="none" stroke="#f4eee2" stroke-width="1.5"/>
+    </g>
+  </g>
+  <path d="m125 143 5 14 14 5-14 5-5 14-5-14-14-5 14-5Z" fill="#e65b38"/>
+  <path d="M484 130v20m-10-10h20" stroke="#568ba5" stroke-width="2"/>
+  <text x="300" y="61" fill="#53634f" font-family="monospace" font-size="11" text-anchor="middle" letter-spacing="3">FOR ALL YOUR EVERYDAYS.</text>
+  <text x="300" y="530" fill="#202c28" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" text-anchor="middle" letter-spacing="4">陪你继续出发</text>
+  <text x="300" y="558" fill="#53634f" font-family="monospace" font-size="10" text-anchor="middle" letter-spacing="3">A NEW CHAPTER / JUST FOR YOU</text>
+</svg>

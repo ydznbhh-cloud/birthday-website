@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#dce3d2"/>
+  <circle cx="300" cy="281" r="221" fill="#f0e8d2"/>
+  <ellipse cx="305" cy="496" rx="204" ry="21" fill="#202c28" opacity=".11"/>
+  <g stroke="#202c28" stroke-width="2.4" stroke-linejoin="round">
+    <path d="m115 246 42-56h287l42 56-36 241H144Z" fill="#b8a07b"/>
+    <path d="m157 190 140 107 147-107" fill="#d4bb91"/>
+    <g transform="rotate(14 328 199)">
+      <ellipse cx="330" cy="113" rx="27" ry="30" fill="none" stroke="#778779" stroke-width="7"/>
+      <path d="M319 132h23v157l-11 13-11-12v-21l9-8-9-8v-21l9-8-10-9Z" fill="#bfc7b7"/>
+      <rect x="290" y="133" width="80" height="107" rx="23" fill="#202c28"/>
+      <rect x="304" y="148" width="52" height="75" rx="14" fill="#384b40" stroke="#778779" stroke-width="1.3"/>
+      <path d="M322 179v-6a8 8 0 0 1 16 0v6m-19 0h22v19h-22Z" fill="none" stroke="#e9e0d1" stroke-width="2"/>
+      <circle cx="330" cy="188" r="2" fill="#e9e0d1" stroke="none"/>
+    </g>
+    <path d="m115 246 180 42 191-42-36 241H144Z" fill="#dcc8a5"/>
+    <path d="m115 246 180 42 191-42M144 487l34-154m272 154-32-153" fill="none" stroke="#a48e6b" stroke-width="1.7"/>
+    <path d="M127 348q171 22 344 0" fill="none" stroke="#f4eee2" stroke-width="4"/>
+    <path d="M301 354c-51-52-64-6-6 1m6-1c44-53 62-8 5 1m-5 0-21 48m21-48 26 42" fill="none" stroke="#568ba5" stroke-width="4" stroke-linecap="round"/>
+    <g transform="rotate(-9 373 422)" fill="none" stroke="#e65b38" stroke-width="2.5">
+      <rect x="327" y="383" width="95" height="72"/>
+      <rect x="333" y="389" width="83" height="60" stroke-width="1"/>
+    </g>
+  </g>
+  <g fill="#e65b38" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="700" text-anchor="middle" transform="rotate(-9 373 422)">
+    <text x="375" y="411" font-size="17" letter-spacing="3">等你</text>
+    <text x="375" y="435" font-size="20" letter-spacing="2">按一下</text>
+  </g>
+  <text x="178" y="441" fill="#59674f" font-family="Georgia,serif" font-style="italic" font-size="28">For you.</text>
+  <g fill="#53634f" font-family="monospace" text-anchor="middle" font-size="11" letter-spacing="3">
+    <text x="300" y="50">A LITTLE SECRET, CLOSE TO YOU.</text>
+    <text x="300" y="554">SIGNED WITH LOVE / GIFT A</text>
+  </g>
+  <path d="m100 131 5 13 13 5-13 5-5 13-5-13-13-5 13-5Z" fill="#e65b38"/>
+  <path d="M473 118v21m-10-10h21" stroke="#568ba5" stroke-width="2"/>
+</svg>
