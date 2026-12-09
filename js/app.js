@@ -118,7 +118,7 @@
     $('#hero-image').alt = `${C.girlfriendNickname}的生日档案${C.demoMode ? '示例插画' : '照片'}`;
     const birthdayLabel = `${C.birthday.replaceAll('-', '.')} / ${C.age} 岁生日`;
     $('#hero-image').title = birthdayLabel;
-    $('#subject-birthday').textContent = `BIRTHDAY ${C.birthday.slice(5).replace('-', '.')} / ${C.age}`;
+    $('#subject-birthday').textContent = `${C.birthday.replaceAll('-', '.')} / ${C.age} 岁`;
     $('.hero-postscript').textContent = `3 项趣味验证 · ${C.gifts.length} 份神秘礼物 · 1 封心意`;
     if (!C.demoMode) $$('.demo-label').forEach(el => { el.hidden = true; });
   }

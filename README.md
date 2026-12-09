@@ -1,8 +1,8 @@
 # 女朋友专属生日秘密档案
 
-一份原生 HTML、CSS、JavaScript 编写的生日闯关网站。无需构建、数据库、npm 或第三方图片服务，所有示例插画都保存在本地。
+一份原生 HTML、CSS、JavaScript 编写的生日闯关网站。无需构建、数据库、npm 或第三方图片服务，猫咪照片和示例插画均保存在本地。
 
-**默认演示口令：`0103`。** 当前资料、问题、礼物与生日信均为虚拟示例。送出前，请修改 `js/config.js` 并将 `demoMode` 设为 `false`。
+**默认口令：`0103`。生日：`2026.12.24`。** 姓名、生日与情书已个性化；人像、年龄、问题和礼物仍保留示例配置。送出前，请按需修改 `js/config.js`，完成替换后将 `demoMode` 设为 `false`。
 
 ## 打开和运行
 
@@ -50,10 +50,10 @@ birthday-website/
 girlfriendName: '她的名字',
 girlfriendNickname: '你对她的昵称',
 myNickname: '你的昵称',
-birthday: '2002-05-20',
+birthday: '2026-12-24',
 age: 24,
 websiteTitle: '给你的生日秘密档案',
-archiveNumber: 'BD-2026-0520',
+archiveNumber: 'BD-2026-1224',
 password: '0103',
 passwordHint: '这是一个对我们而言很特别的日子。',
 demoMode: false,
@@ -81,7 +81,7 @@ heroImage: 'assets/images/memories/her.jpg',
 { id: 'girl-1', src: 'assets/images/captcha/her-1.jpg', alt: '她在花园里的照片', isCorrect: true },
 ```
 
-九宫格保持 9 张图片与唯一的 `id`，`isCorrect` 决定正确集合；默认随机打乱。演示版应选三张女孩插画，猫的插画都是干扰项。选中后再点一次可取消。只有全部正确且没有多选时才通过。
+九宫格保持 9 张图片与唯一的 `id`，`isCorrect` 决定正确集合；默认随机打乱。当前应选三张女孩占位插画，六张猫咪摄影照片都是干扰项。选中后再点一次可取消。只有全部正确且没有多选时才通过。猫咪照片已下载到 `assets/images/captcha/`，运行时不访问图片来源网站；摄影作者、原图页面及授权链接见 `assets/photo-sources.md`。
 
 建议将照片压缩到 300KB～1MB，并用导出工具移除照片定位等不必要的元数据。网站本身不会上传任何文件；部署时，照片会与网站文件一起发送给你选的托管平台，请自行决定是否适合公开分享。
 
@@ -135,7 +135,7 @@ heroImage: 'assets/images/memories/her.jpg',
 ```js
 letter: {
   title: '写给我最喜欢的玮珈',
-  date: '2026.05.20',
+  date: '2026.12.24',
   salutation: '亲爱的某某：',
   paragraphs: [
     '这里是第一段。',

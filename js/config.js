@@ -1,16 +1,16 @@
-/* 生日档案个性化配置。全部为虚拟示例，请在送出前逐项替换。
+/* 生日档案个性化配置。姓名、生日和情书已个性化，人像、题目及礼物仍可替换。
  * 图片放在 assets/images 对应目录；路径相对于 index.html。
  * 纯前端生日小游戏，密码与照片验证不构成安全或隐私保护。
  */
 window.BIRTHDAY_CONFIG = {
-  // 基本资料：以下姓名、日期、年龄均为示例。
+  // 基本资料：birthday 是本次庆生日期，age 可独立填写。
   girlfriendName: '玮珈',
   girlfriendNickname: '玮珈',
   myNickname: '你的男朋友',
-  birthday: '2002-05-20', // YYYY-MM-DD
-  age: 24,
+  birthday: '2026-12-24', // 本次生日日期，YYYY-MM-DD。
+  age: 24, // 示例年龄，请按实际情况修改。
   websiteTitle: '给玮珈的生日秘密档案',
-  archiveNumber: 'BD-2026-0520',
+  archiveNumber: 'BD-2026-1224',
   password: '0103', // 必须是字符串形式的四位数字，保留开头的 0。
   passwordHint: '这是一个对我们而言很特别的日子。',
   passwordErrors: ['差一点点，再想想那个特别的日子。', '档案管理员偷偷提示：试试四位生日数字。', '别急，惊喜会一直等你。再试一次吧。'],
@@ -35,17 +35,17 @@ window.BIRTHDAY_CONFIG = {
     { min: 0, title: '没关系，今天寿星说了算。', text: '记忆可以一起补，偏爱早就满分。继续收下这份惊喜吧。' }
   ],
   // 九宫格：id 必须唯一；isCorrect:true 代表要选中的女朋友照片。
-  // 建议保留 9 张（3 张她 + 6 张动物）。本地 SVG 为明确标注的示例插画。
+  // 保留 9 张：3 张人像占位插画 + 6 张本地猫咪照片。照片来源见 assets/photo-sources.md。
   captchaImages: [
-    { id: 'cat-1', src: 'assets/images/captcha/cat-1.svg', alt: '橘猫示例插画', isCorrect: false },
+    { id: 'cat-1', src: 'assets/images/captcha/cat-1.jpg', alt: '黑白猫看着镜头的照片', isCorrect: false },
     { id: 'girl-1', src: 'assets/images/captcha/girl-1.svg', alt: '女孩示例插画一', isCorrect: true },
-    { id: 'cat-2', src: 'assets/images/captcha/cat-2.svg', alt: '灰猫示例插画', isCorrect: false },
-    { id: 'cat-3', src: 'assets/images/captcha/cat-3.svg', alt: '白猫示例插画', isCorrect: false },
+    { id: 'cat-2', src: 'assets/images/captcha/cat-2.jpg', alt: '绿眼睛虎斑猫的照片', isCorrect: false },
+    { id: 'cat-3', src: 'assets/images/captcha/cat-3.jpg', alt: '户外小猫看向镜头的照片', isCorrect: false },
     { id: 'girl-2', src: 'assets/images/captcha/girl-2.svg', alt: '女孩示例插画二', isCorrect: true },
-    { id: 'cat-4', src: 'assets/images/captcha/cat-4.svg', alt: '黑猫示例插画', isCorrect: false },
-    { id: 'cat-5', src: 'assets/images/captcha/cat-5.svg', alt: '奶油猫示例插画', isCorrect: false },
+    { id: 'cat-4', src: 'assets/images/captcha/cat-4.jpg', alt: '坐在地面上的黑猫照片', isCorrect: false },
+    { id: 'cat-5', src: 'assets/images/captcha/cat-5.jpg', alt: '好奇探头的小猫照片', isCorrect: false },
     { id: 'girl-3', src: 'assets/images/captcha/girl-3.svg', alt: '女孩示例插画三', isCorrect: true },
-    { id: 'cat-6', src: 'assets/images/captcha/cat-6.svg', alt: '棕猫示例插画', isCorrect: false }
+    { id: 'cat-6', src: 'assets/images/captcha/cat-6.jpg', alt: '室内绿眼睛孟加拉猫照片', isCorrect: false }
   ],
   shuffleCaptcha: true,
   puzzle: {
