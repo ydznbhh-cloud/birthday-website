@@ -11,7 +11,7 @@ with sync_playwright() as p:
     page.screenshot(path=str(ROOT/'previews/gate-desktop.png'),animations='disabled')
     page.set_viewport_size({'width':390,'height':844})
     page.screenshot(path=str(ROOT/'previews/gate-mobile.png'),animations='disabled')
-    page.locator('#password').fill('0520')
+    page.locator('#password').fill('0103')
     page.locator('#password-submit').click()
     expect(page.locator('#archive')).to_be_visible()
     page.evaluate('window.scrollTo(0,0)')

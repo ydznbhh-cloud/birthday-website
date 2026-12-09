@@ -15,7 +15,7 @@ def record(check, detail):
     print(f'PASS {check}', flush=True)
 
 def open_archive(page):
-    page.locator('#password').fill('0520')
+    page.locator('#password').fill('0103')
     page.locator('#password-submit').click()
     expect(page.locator('#archive')).to_be_visible()
 
@@ -74,12 +74,12 @@ with sync_playwright() as p:
     page.locator('#password-submit').click()
     expect(page.locator('#password-message')).not_to_be_empty()
     expect(page.locator('#gate')).to_be_visible()
-    page.locator('#password').fill('05')
+    page.locator('#password').fill('01')
     page.locator('#password-submit').click()
     expect(page.locator('#password-message')).to_contain_text('四位')
-    page.locator('#password').fill('0521')
+    page.locator('#password').fill('0109')
     page.locator('#password').press('Backspace')
-    page.locator('#password').press('0')
+    page.locator('#password').press('3')
     page.locator('#password-submit').click()
     expect(page.locator('#archive')).to_be_visible()
     expect(page.locator('#gifts')).to_be_hidden()

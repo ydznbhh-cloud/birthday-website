@@ -11,7 +11,7 @@ window.BIRTHDAY_CONFIG = {
   age: 24,
   websiteTitle: '给小朋友的生日秘密档案',
   archiveNumber: 'BD-2026-0520',
-  password: '0520', // 必须是字符串形式的四位数字，保留开头的 0。
+  password: '0103', // 必须是字符串形式的四位数字，保留开头的 0。
   passwordHint: '这是一个对我们而言很特别的日子。',
   passwordErrors: ['差一点点，再想想那个特别的日子。', '档案管理员偷偷提示：试试四位生日数字。', '别急，惊喜会一直等你。再试一次吧。'],
   // 初始演示提示：私人内容替换完成后设为 false。
